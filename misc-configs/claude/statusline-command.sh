@@ -103,11 +103,11 @@ format_effort_level() {
     local label
 
     case "$1" in
-    max) label="MX" ;;
-    xhigh) label="XH" ;;
-    high) label="H" ;;
-    medium) label="M" ;;
-    low) label="L" ;;
+    max) label="Max" ;;
+    xhigh) label="XHigh" ;;
+    high) label="High" ;;
+    medium) label="Medium" ;;
+    low) label="Low" ;;
     *) label="$1" ;;
     esac
 
