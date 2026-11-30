@@ -806,9 +806,17 @@ advisor_model=$(read_advisor_flag)
 advisor_model="${advisor_model:-$(read_merged_setting advisorModel)}"
 
 advisor_docs_url="${claude_code_docs_url}/advisor"
-advisor_value="${advisor_model:-off}"
-advisor_initial=$(printf '%s' "${advisor_value:0:1}" | tr '[:lower:]' '[:upper:]')
-advisor_segment="🤝🏻${advisor_initial}${advisor_value:1}"
+has_advisor=false
+if [[ -n "$advisor_model" ]]; then
+    has_advisor=true
+fi
+
+advisor_segment="🤝🏻${placeholder}"
+if [[ "$has_advisor" == "true" ]]; then
+    advisor_initial=$(printf '%s' "${advisor_model:0:1}" | tr '[:lower:]' '[:upper:]')
+    advisor_segment="🤝🏻${advisor_initial}${advisor_model:1}"
+fi
+
 advisor_link=$(osc8_link "statusline-advisor" "$advisor_docs_url" "$advisor_segment")
 
 context_segment="🪣${context_color}${context_emphasis}${tokens_k}${italic}k${reset}/${context_display}"
