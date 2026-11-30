@@ -25,7 +25,11 @@ alias aiopusplan='claude --model opusplan --advisor fable'
 # remapping them plans with Fable and executes with Opus.
 # IDs are pinned because these env vars take the value verbatim: an alias like
 # `fable` isn't resolved and fails at the API. Bump them on new releases.
-alias aifableplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-5 claude --model opusplan --effort xhigh'
+#
+# Commented out because it doesn't work yet.
+# Just start a Fable session, write the plan, and implementing it with Opus from
+# another session.
+#alias aifableplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-5 claude --model opusplan --effort xhigh'
 alias aisonnet='claude --model sonnet --advisor opus'
 alias aihaiku='claude --model haiku --advisor sonnet'
 # Upgrade to the latest version
