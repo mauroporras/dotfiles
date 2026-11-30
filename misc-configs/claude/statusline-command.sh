@@ -100,16 +100,37 @@ effort_level=$(echo "$input" | jq -r '.effort.level // "?"')
 # Shared by the session and subagent effort markers so the two can't drift apart.
 # Unknown levels pass through unchanged so a new level still shows something.
 format_effort_level() {
-    local retval
+    local label
 
     case "$1" in
-    max) retval="🟪" ;;
-    xhigh) retval="🟦" ;;
-    high) retval="🟩" ;;
-    medium) retval="🟨" ;;
-    low) retval="🟥" ;;
-    *) retval="$1" ;;
+    max) label="MX" ;;
+    xhigh) label="XH" ;;
+    high) label="H" ;;
+    medium) label="M" ;;
+    low) label="L" ;;
+    *) label="$1" ;;
     esac
+
+    local color
+    color=$(effort_level_color "$1")
+
+    local retval="${color}${label}${reset}"
+
+    printf '%s' "$retval"
+}
+
+# Medium is the expected level for both session and subagents, so only a
+# different one gets color and stands out.
+effort_level_color() {
+    local retval=""
+    local is_expected_level=false
+    if [[ "$1" == "medium" ]]; then
+        is_expected_level=true
+    fi
+
+    if [[ "$is_expected_level" != "true" ]]; then
+        retval="$cyan"
+    fi
 
     printf '%s' "$retval"
 }
