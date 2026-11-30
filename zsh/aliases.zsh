@@ -16,13 +16,16 @@ alias 7='cd -7'
 alias 8='cd -8'
 alias 9='cd -9'
 
-# Claude Code
+# Claude Code {{{
 # Advisor is the next model up; Fable is the top tier, so it runs without one.
 alias aitop='claude --model fable --effort xhigh'
+
 alias ai='claude --model opus --advisor fable'
+
 # Plans with Opus in plan mode, then implements with Sonnet: Opus-quality design
 # at Sonnet cost for the bulk of the edits.
 alias aiplan='claude --model opusplan --advisor fable'
+
 # No built-in fableplan: opusplan resolves through the opus/sonnet aliases, so
 # remapping them plans with Fable and executes with Opus.
 # IDs are pinned because these env vars take the value verbatim: an alias like
@@ -32,10 +35,13 @@ alias aiplan='claude --model opusplan --advisor fable'
 # Just start a Fable session, write the plan, and implementing it with Opus from
 # another session.
 #alias aitopplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-5 claude --model opusplan --effort xhigh'
+
 alias aimid='claude --model sonnet --advisor opus'
 alias ailow='claude --model haiku --advisor sonnet'
+
 # Upgrade to the latest version
 alias aiupgrade='brew upgrade --cask claude-code@latest'
+# }}}
 
 # Relative path is intentional: per-project shada (history, registers, marks).
 # Ignored globally via *.shada.
