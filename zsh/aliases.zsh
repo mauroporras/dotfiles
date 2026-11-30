@@ -20,7 +20,7 @@ alias 9='cd -9'
 # Advisor is the next model up; Fable is the top tier, so it runs without one.
 alias aitop='claude --model fable --effort xhigh'
 alias ai='claude --model opus --advisor fable'
-alias aiopusplan='claude --model opusplan --advisor fable'
+alias aiplan='claude --model opusplan --advisor fable'
 # No built-in fableplan: opusplan resolves through the opus/sonnet aliases, so
 # remapping them plans with Fable and executes with Opus.
 # IDs are pinned because these env vars take the value verbatim: an alias like
