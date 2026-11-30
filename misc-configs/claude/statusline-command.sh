@@ -890,7 +890,7 @@ if [[ -n "$prompt_cache_segment" ]]; then
     prompt_cache_display=" ${prompt_cache_link}"
 fi
 
-state_line="${model_link} ${advisor_link} ${effort_link}${subagent_effort_link}${fast_mode_segment} ${focus_mode_link} ${output_style_link}"
+state_line="${model_link} ${advisor_link} ${effort_link} ${subagent_effort_link}${fast_mode_segment} ${focus_mode_link} ${output_style_link}"
 
 # Split from the state line so settings the user picks sit apart from what the
 # session has consumed; the usage figures change every turn, the settings rarely.
