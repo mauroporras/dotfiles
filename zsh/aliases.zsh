@@ -29,7 +29,7 @@ alias aiplan='claude --model opusplan --advisor fable'
 # Commented out because it doesn't work yet.
 # Just start a Fable session, write the plan, and implementing it with Opus from
 # another session.
-#alias aifableplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-5 claude --model opusplan --effort xhigh'
+#alias aitopplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-5 claude --model opusplan --effort xhigh'
 alias aisonnet='claude --model sonnet --advisor opus'
 alias aihaiku='claude --model haiku --advisor sonnet'
 # Upgrade to the latest version
