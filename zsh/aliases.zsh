@@ -30,8 +30,8 @@ alias aiplan='claude --model opusplan --advisor fable'
 # Just start a Fable session, write the plan, and implementing it with Opus from
 # another session.
 #alias aitopplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-5 claude --model opusplan --effort xhigh'
-alias aisonnet='claude --model sonnet --advisor opus'
-alias aihaiku='claude --model haiku --advisor sonnet'
+alias aimid='claude --model sonnet --advisor opus'
+alias ailow='claude --model haiku --advisor sonnet'
 # Upgrade to the latest version
 alias aiupgrade='brew upgrade --cask claude-code@latest'
 
