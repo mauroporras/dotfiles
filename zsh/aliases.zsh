@@ -20,6 +20,8 @@ alias 9='cd -9'
 # Advisor is the next model up; Fable is the top tier, so it runs without one.
 alias aitop='claude --model fable --effort xhigh'
 alias ai='claude --model opus --advisor fable'
+# Plans with Opus in plan mode, then implements with Sonnet: Opus-quality design
+# at Sonnet cost for the bulk of the edits.
 alias aiplan='claude --model opusplan --advisor fable'
 # No built-in fableplan: opusplan resolves through the opus/sonnet aliases, so
 # remapping them plans with Fable and executes with Opus.
