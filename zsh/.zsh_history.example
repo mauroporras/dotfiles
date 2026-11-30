@@ -22,7 +22,7 @@
 : 0000000000:0;k3d cluster list # List local k3d clusters
 : 0000000000:0;TERM=xterm-256color ssh someuser@some-vps # Connect to a VPS
 : 0000000000:0;brew upgrade font-jetbrains-mono # Upgrade the terminal font
-: 0000000000:0;aifable # Tasks larger than a single sitting. Long autonomous sessions
+: 0000000000:0;aitop # Tasks larger than a single sitting. Long autonomous sessions
 : 0000000000:0;ai # OpusPlan
 : 0000000000:0;aiopus # Opus without plan mode switching
 : 0000000000:0;aisonnet # Faster and excels at well-scoped tasks
