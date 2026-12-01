@@ -20,7 +20,13 @@
     "pyright-lsp@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true,
-    "aws-core@agent-toolkit-for-aws": true
+
+    "aws-core@agent-toolkit-for-aws": true,
+
+    "cc-plugin-tips@builtin": false,
+    "cc-plugin-verbs@builtin": false,
+    "cc-plugin-title-mark@builtin": false,
+    "cc-plugin-terminal-progress@builtin": false
   },
   "extraKnownMarketplaces": {
     "agent-toolkit-for-aws": {
@@ -82,9 +88,6 @@
 
   "//prStatusFooterEnabled": "Keep true: custom PR indicator depends on it",
   "prStatusFooterEnabled": true,
-
-  "//terminalProgressBarEnabled": "It's inconsistend and annoying",
-  "terminalProgressBarEnabled": false,
 
   "//terminalTitleFromRename": "/rename and --name would otherwise still change the terminal tab title",
   "terminalTitleFromRename": false,
