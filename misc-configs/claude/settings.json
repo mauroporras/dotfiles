@@ -59,6 +59,21 @@
   "theme": "auto",
   "tui": "fullscreen",
 
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "aws agent-toolkit update-skill --hook --agent claude-code --no-cli-auto-prompt || true",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  },
+
   "//cleanupPeriodDays": "Pinned explicitly so an upstream default change doesn't alter /resume history",
   "cleanupPeriodDays": 20,
 
