@@ -56,6 +56,10 @@ Used to go to the beginning of the line.
 
 #### Control codes
 
+`ctrl` + a key sends that key's ASCII code with the top bits cleared
+(`code & 0x1F`). E.g. `M` is `0x4D`, and `0x4D & 0x1F` is `0x0D` (CR). So these
+are indistinguishable from the keys they alias.
+
 `ctrl` + `m`
 
 Sends a Carriage Return (CR, ASCII 13 / `0x0D`), the same as Enter.
