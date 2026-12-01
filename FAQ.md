@@ -42,7 +42,9 @@ Fonts this repo has used over time, and where they lived:
 
 ### Never remap these keys
 
-These are readline bindings used by the shell.
+These are used by the shell.
+
+#### Readline bindings
 
 `ctrl` + `h`
 
@@ -51,6 +53,16 @@ Used to delete back.
 `ctrl` + `a`
 
 Used to go to the beginning of the line.
+
+#### Control codes
+
+`ctrl` + `m`
+
+Sends a Carriage Return (CR, ASCII 13 / `0x0D`), the same as Enter.
+
+`ctrl` + `j`
+
+Sends a Line Feed (LF, ASCII 10 / `0x0A`).
 
 ## Git
 
