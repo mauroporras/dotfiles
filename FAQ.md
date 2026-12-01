@@ -68,6 +68,21 @@ Sends a Carriage Return (CR, ASCII 13 / `0x0D`), the same as Enter.
 
 Sends a Line Feed (LF, ASCII 10 / `0x0A`).
 
+`ctrl` + `i`
+
+Sends a Horizontal Tab (HT, ASCII 9 / `0x09`), the same as Tab. In Neovim,
+remapping Tab also remaps `<C-i>` (jump forward).
+
+`ctrl` + `[`
+
+Sends Escape (ESC, ASCII 27 / `0x1B`), the same as Esc. Handy as a home-row Esc
+in Neovim.
+
+### Why did my terminal freeze?
+
+`ctrl` + `s` sends XOFF, which pauses terminal output. Press `ctrl` + `q` (XON)
+to resume. Disable this flow control with `stty -ixon`.
+
 ## Git
 
 ### Why not use mergiraf?
