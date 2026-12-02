@@ -215,6 +215,107 @@ else
     context_display="${context_k}${italic}k${reset}"
 fi
 
+# Compaction fires this far below the auto-compact window, so the model has room
+# to write the summary. Derived from the documented pairs 400k -> ~367k and
+# 1M -> ~967k.
+auto_compact_reserve_tokens=33000
+
+# Settings keys use the canonical model name, without `[1m]` or a date suffix.
+model_id=$(echo "$input" | jq -r '.model.id // ""' | sed -E 's/\[1m\]$//; s/-[0-9]{8}$//')
+
+is_auto_compact_disabled() {
+    local disable_auto_compact="${DISABLE_AUTO_COMPACT:-$(read_merged_env_setting DISABLE_AUTO_COMPACT)}"
+    local disable_compact="${DISABLE_COMPACT:-$(read_merged_env_setting DISABLE_COMPACT)}"
+
+    if [[ "$disable_auto_compact" == "1" || "$disable_compact" == "1" ]]; then
+        return 0
+    fi
+
+    # `read_merged_setting` can't be used here: its `//` treats `false` as unset.
+    local enabled_setting
+    enabled_setting=$(jq -rs '[.[].autoCompactEnabled | select(. != null)] | last' \
+        "$claude_config_dir/settings.json" \
+        "$root_dir/.claude/settings.json" \
+        "$root_dir/.claude/settings.local.json" 2> /dev/null)
+
+    [[ "$enabled_setting" == "false" ]]
+}
+
+# Prints nothing for an unusable value, which Claude Code ignores too.
+parse_token_count() {
+    local retval=""
+
+    if [[ "$1" =~ ^([1-9][0-9]{0,8})([kKmM]?)$ ]]; then
+        local multiplier=1
+        case "${BASH_REMATCH[2]}" in
+        k | K) multiplier=1000 ;;
+        m | M) multiplier=1000000 ;;
+        esac
+
+        retval=$((BASH_REMATCH[1] * multiplier))
+    fi
+
+    printf '%s' "$retval"
+}
+
+# A per-model size beats the top-level one only within the same file, so each
+# file is resolved before the scopes are merged.
+read_auto_compact_window_setting() {
+    local retval
+    retval=$(jq -rs --arg model "$model_id" \
+        '[.[] | .modelSettings[$model].autoCompactWindow? // .autoCompactWindow // empty] | last // empty' \
+        "$claude_config_dir/settings.json" \
+        "$root_dir/.claude/settings.json" \
+        "$root_dir/.claude/settings.local.json" 2> /dev/null)
+
+    printf '%s' "$retval"
+}
+
+# What `auto` means isn't in the payload, so this mirrors the documented default:
+# 400k on native 1M models, the full window everywhere else. The 4.6 models only
+# reach 1M through extended context, which keeps the full window.
+default_auto_compact_window() {
+    local retval="$context_size"
+
+    local is_native_1m=false
+    if [[ $context_size -ge 1000000 && "$model_id" != *-4-6 ]]; then
+        is_native_1m=true
+    fi
+
+    if [[ "$is_native_1m" == "true" ]]; then
+        retval=400000
+    fi
+
+    printf '%s' "$retval"
+}
+
+# Managed settings, the `--autocompact` flag, and CLAUDE_AUTOCOMPACT_PCT_OVERRIDE
+# aren't considered, so this is the configured threshold rather than a guarantee.
+resolve_auto_compact_threshold() {
+    local window
+    window=$(parse_token_count "${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-$(read_merged_env_setting CLAUDE_CODE_AUTO_COMPACT_WINDOW)}")
+    window="${window:-$(parse_token_count "$(read_auto_compact_window_setting)")}"
+    window="${window:-$(default_auto_compact_window)}"
+
+    # Claude Code clamps to the same bounds.
+    if [[ $window -lt 100000 ]]; then
+        window=100000
+    fi
+
+    if [[ $window -gt $context_size ]]; then
+        window=$context_size
+    fi
+
+    local retval=$((window - auto_compact_reserve_tokens))
+
+    printf '%s' "$retval"
+}
+
+auto_compact_display="$placeholder"
+if [[ $context_size -gt $auto_compact_reserve_tokens ]] && ! is_auto_compact_disabled; then
+    auto_compact_display="$(($(resolve_auto_compact_threshold) / 1000))${italic}k${reset}"
+fi
+
 # The harness already reports how full the window is, so take its number rather
 # than re-deriving it from the token counts: it accounts for the same reserved
 # overhead the in-app /context view does, and stays correct if that math changes.
@@ -577,8 +678,8 @@ rate_limit_color() {
 # window is full. Percent of the window (not raw tokens) keeps the tiers
 # meaningful on both 200k and 1M windows.
 # On 1M models red also warns of auto-compaction: the auto setting compacts at
-# ~367k tokens (~37%), since the percentage counts against the full window, not
-# the auto-compact one. The statusline input doesn't expose that threshold.
+# ~37%, since the percentage counts against the full window, not the auto-compact
+# one.
 context_pct_color() {
     local pct=$1
 
@@ -822,7 +923,7 @@ fi
 
 advisor_link=$(osc8_link "statusline-advisor" "$advisor_docs_url" "$advisor_segment")
 
-context_segment="🪣${context_color}${context_emphasis}${tokens_k}${italic}k${reset}/${context_display}"
+context_segment="🪣${context_color}${context_emphasis}${tokens_k}${italic}k${reset}/${auto_compact_display}${value_separator}${context_display}"
 context_link=$(osc8_link "statusline-context" "${claude_code_docs_url}/context-window" "$context_segment")
 
 # Opus 5.5 is the expected model, so only a different one gets color and stands out.
