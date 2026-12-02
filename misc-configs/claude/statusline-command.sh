@@ -576,6 +576,9 @@ rate_limit_color() {
 # Tighter than the rate-limit tiers: quality and cost degrade well before the
 # window is full. Percent of the window (not raw tokens) keeps the tiers
 # meaningful on both 200k and 1M windows.
+# On 1M models red also warns of auto-compaction: the auto setting compacts at
+# ~367k tokens (~37%), since the percentage counts against the full window, not
+# the auto-compact one. The statusline input doesn't expose that threshold.
 context_pct_color() {
     local pct=$1
 
