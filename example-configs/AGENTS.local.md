@@ -7,6 +7,7 @@
 ## About the project
 
 - This is just an MVP without customers yet.
+- We don't care about cold starts or waiting times at all.
 - Ask the user to regenerate the Swagger/OpenAPI client when you find it appropriate.
 
 ## Preferences
