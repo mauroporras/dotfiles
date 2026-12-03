@@ -14,7 +14,7 @@
 
 - When adding environment variables, prefix them with `MY_APP_` to avoid collisions with system and third-party variables.
   - `MY_APP_` will be replaced with this project's actual prefix.
-  - Use `SCREAMING_SNAKE_CASE`: `MY_APP_DATABASE_URL`, not `my_app-databaseUrl`.
+  - Use `SCREAMING_SNAKE_CASE`: `MY_APP_DATABASE_POOLED_URL`, not `my_app-databasePooledUrl`.
 - When adding new environment variables, remember to update `.envrc.example` and `docker-compose.yaml` too.
 
 ## HTTP Headers

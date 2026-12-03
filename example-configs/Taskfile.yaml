@@ -107,7 +107,7 @@ tasks:
           echo "unknown (shell.nix missing or edited, run task use:dev or use:prod)"
     cmds:
       - echo "Environment  {{.ENV_NAME}}"
-      - printf '%s\n' "Database     ${MY_APP_DATABASE_URL:-<unset>}" | sed -E 's#://[^@/]*@#://***@#'
+      - printf '%s\n' "Database     ${MY_APP_DATABASE_POOLED_URL:-<unset>}" | sed -E 's#://[^@/]*@#://***@#'
 
   # ----------------------------------------------------------------------------
   # Architecture Decision Records (ADR)
