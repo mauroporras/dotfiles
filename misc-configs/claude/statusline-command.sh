@@ -675,19 +675,6 @@ rate_limit_color() {
     fi
 }
 
-# Tighter than the rate-limit tiers: quality and cost degrade well before the
-# window is full. Percent of the window (not raw tokens) keeps the tiers
-# meaningful on both 200k and 1M windows.
-context_pct_color() {
-    local pct=$1
-
-    if [[ -n "$pct" && $pct -ge 30 ]]; then
-        echo "$red"
-    elif [[ -n "$pct" && $pct -ge 20 ]]; then
-        echo "$yellow"
-    fi
-}
-
 # Green marks the one state that says the PR is ready to land; pending and
 # unknown stay in the default foreground.
 pr_review_color() {
@@ -856,12 +843,6 @@ else
     workspace_line="${workspace_line} ${pr_icon}${placeholder}"
 fi
 
-context_color=$(context_pct_color "$context_pct")
-context_emphasis=""
-if [[ -n "$context_color" ]]; then
-    context_emphasis="$bold"
-fi
-
 # The `--advisor` flag isn't in the payload, so read it from the launching
 # `claude` process. The statusline may run under a shell wrapper, so walk up a
 # few ancestors instead of trusting `$PPID`; the cap keeps a missing match from
@@ -921,7 +902,8 @@ fi
 
 advisor_link=$(osc8_link "statusline-advisor" "$advisor_docs_url" "$advisor_segment")
 
-context_segment="🪣${context_color}${context_emphasis}${context_pct}%${reset}${value_separator}${context_display}"
+# Uncolored on purpose: the auto-compact percentage beside it carries the warning.
+context_segment="🪣${context_pct}%${value_separator}${context_display}"
 context_link=$(osc8_link "statusline-context" "${claude_code_docs_url}/context-window" "$context_segment")
 
 has_auto_compact=false
