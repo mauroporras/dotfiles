@@ -311,9 +311,10 @@ resolve_auto_compact_threshold() {
     printf '%s' "$retval"
 }
 
-auto_compact_display="$placeholder"
+# Stays empty when auto-compact is off or the window size is unknown.
+auto_compact_threshold=""
 if [[ $context_size -gt $auto_compact_reserve_tokens ]] && ! is_auto_compact_disabled; then
-    auto_compact_display="$(($(resolve_auto_compact_threshold) / 1000))${italic}k${reset}"
+    auto_compact_threshold=$(resolve_auto_compact_threshold)
 fi
 
 # The harness already reports how full the window is, so take its number rather
@@ -677,9 +678,6 @@ rate_limit_color() {
 # Tighter than the rate-limit tiers: quality and cost degrade well before the
 # window is full. Percent of the window (not raw tokens) keeps the tiers
 # meaningful on both 200k and 1M windows.
-# On 1M models red also warns of auto-compaction: the auto setting compacts at
-# ~37%, since the percentage counts against the full window, not the auto-compact
-# one.
 context_pct_color() {
     local pct=$1
 
@@ -923,8 +921,29 @@ fi
 
 advisor_link=$(osc8_link "statusline-advisor" "$advisor_docs_url" "$advisor_segment")
 
-context_segment="🪣${context_color}${context_emphasis}${tokens_k}${italic}k${reset}/${auto_compact_display}${value_separator}${context_display}"
+context_segment="🪣${context_color}${context_emphasis}${context_pct}%${reset}${value_separator}${tokens_k}${italic}k${reset}/${context_display}"
 context_link=$(osc8_link "statusline-context" "${claude_code_docs_url}/context-window" "$context_segment")
+
+has_auto_compact=false
+if [[ -n "$auto_compact_threshold" ]]; then
+    has_auto_compact=true
+fi
+
+auto_compact_segment="🗜️${placeholder}"
+if [[ "$has_auto_compact" == "true" ]]; then
+    # Can pass 100%: Claude Code raises the window for some sessions, and that
+    # isn't visible from here.
+    auto_compact_pct=$((total_input_tokens * 100 / auto_compact_threshold))
+    auto_compact_color=$(rate_limit_color "$auto_compact_pct")
+    auto_compact_emphasis=""
+    if [[ -n "$auto_compact_color" ]]; then
+        auto_compact_emphasis="$bold"
+    fi
+
+    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}${value_separator}$((auto_compact_threshold / 1000))${italic}k${reset}"
+fi
+
+auto_compact_link=$(osc8_link "statusline-auto-compact" "${claude_code_docs_url}/model-config#context-window-and-auto-compaction" "$auto_compact_segment")
 
 # Opus 5.5 is the expected model, so only a different one gets color and stands out.
 model_color=""
@@ -1006,7 +1025,7 @@ state_line="${model_link} ${advisor_link} ${effort_link} ${subagent_effort_link}
 
 # Split from the state line so settings the user picks sit apart from what the
 # session has consumed; the usage figures change every turn, the settings rarely.
-usage_line="${context_link} ${rate_limits_display}${prompt_cache_display}${spend_limit_display}"
+usage_line="${context_link} ${auto_compact_link} ${rate_limits_display}${prompt_cache_display}${spend_limit_display}"
 
 if [[ -n "$cost_display" ]]; then
     cost_link=$(osc8_link "statusline-cost" "${claude_code_docs_url}/costs" "$cost_display")
