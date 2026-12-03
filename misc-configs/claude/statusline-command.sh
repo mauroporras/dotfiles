@@ -202,7 +202,7 @@ focus_mode_segment="${focus_mode_icon}${focus_mode_display}"
 
 # Input tokens only (fresh + cache writes + cache reads): that's what fills
 # the window and what the harness's own `used_percentage` counts, so adding
-# output tokens would make the bucket disagree with the percentage next to it.
+# output tokens would make the auto-compact and context segments disagree.
 total_input_tokens=$(echo "$input" | jq -r '.context_window.total_input_tokens // 0')
 context_size=$(echo "$input" | jq -r '.context_window.context_window_size // 0')
 tokens_k=$((total_input_tokens / 1000))
@@ -921,7 +921,7 @@ fi
 
 advisor_link=$(osc8_link "statusline-advisor" "$advisor_docs_url" "$advisor_segment")
 
-context_segment="🪣${context_color}${context_emphasis}${context_pct}%${reset}${value_separator}${tokens_k}${italic}k${reset}/${context_display}"
+context_segment="🪣${context_color}${context_emphasis}${context_pct}%${reset}${value_separator}${context_display}"
 context_link=$(osc8_link "statusline-context" "${claude_code_docs_url}/context-window" "$context_segment")
 
 has_auto_compact=false
@@ -929,7 +929,8 @@ if [[ -n "$auto_compact_threshold" ]]; then
     has_auto_compact=true
 fi
 
-auto_compact_segment="🗜️${placeholder}"
+# Keeps the token count without a threshold, since no other segment shows it.
+auto_compact_segment="🗜️${placeholder}${value_separator}${tokens_k}${italic}k${reset}"
 if [[ "$has_auto_compact" == "true" ]]; then
     # Can pass 100%: Claude Code raises the window for some sessions, and that
     # isn't visible from here.
@@ -940,7 +941,7 @@ if [[ "$has_auto_compact" == "true" ]]; then
         auto_compact_emphasis="$bold"
     fi
 
-    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}${value_separator}$((auto_compact_threshold / 1000))${italic}k${reset}"
+    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}${value_separator}${tokens_k}${italic}k${reset}/$((auto_compact_threshold / 1000))${italic}k${reset}"
 fi
 
 auto_compact_link=$(osc8_link "statusline-auto-compact" "${claude_code_docs_url}/model-config#context-window-and-auto-compaction" "$auto_compact_segment")
@@ -1025,7 +1026,7 @@ state_line="${model_link} ${advisor_link} ${effort_link} ${subagent_effort_link}
 
 # Split from the state line so settings the user picks sit apart from what the
 # session has consumed; the usage figures change every turn, the settings rarely.
-usage_line="${context_link} ${auto_compact_link} ${rate_limits_display}${prompt_cache_display}${spend_limit_display}"
+usage_line="${auto_compact_link} ${context_link} ${rate_limits_display}${prompt_cache_display}${spend_limit_display}"
 
 if [[ -n "$cost_display" ]]; then
     cost_link=$(osc8_link "statusline-cost" "${claude_code_docs_url}/costs" "$cost_display")
