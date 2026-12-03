@@ -27,13 +27,12 @@ alias ai='claude --model opus --advisor fable'
 alias aiplan='claude --model opusplan --advisor fable'
 
 # Commented out because it doesn't work yet.
-# Just start a Fable session, write the plan, and implementing it with Opus from
-# another session.
 #
-# No built-in fableplan: opusplan resolves through the opus/sonnet aliases, so
-# remapping them plans with Fable and executes with Opus.
-# IDs are pinned because these env vars take the value verbatim: an alias like
-# `fable` isn't resolved and fails at the API. Bump them on new releases.
+# Just do this:
+# - Think and write plan with Fable
+# - Implement with Opus in another session
+# - Verify with Fable in the session that wrote the plan
+#
 #alias aitopplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-5 claude --model opusplan --effort xhigh'
 
 alias aimid='claude --model sonnet --advisor opus'
