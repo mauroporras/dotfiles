@@ -864,7 +864,7 @@ fi
 advisor_link=$(osc8_link "statusline-advisor" "$advisor_docs_url" "$advisor_segment")
 
 # Uncolored on purpose: the auto-compact percentage beside it carries the warning.
-context_segment="🪣${context_pct}%${value_separator}${context_display}"
+context_segment="🪣${context_pct}%/${context_display}"
 context_link=$(osc8_link "statusline-context" "${claude_code_docs_url}/context-window" "$context_segment")
 
 # Keeps the token count when auto-compact is off, since no other segment shows it.
@@ -886,7 +886,7 @@ if ! is_auto_compact_disabled; then
         auto_compact_window_display="$context_display"
     fi
 
-    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}${value_separator}${tokens_k}${italic}k${reset}/${auto_compact_window_display}"
+    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}/${auto_compact_window_display}"
 fi
 
 # Nothing is measured before the first response or right after a compaction, so
