@@ -889,6 +889,12 @@ if ! is_auto_compact_disabled; then
     auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}${value_separator}${tokens_k}${italic}k${reset}/${auto_compact_window_display}"
 fi
 
+# Nothing is measured before the first response or right after a compaction, so
+# zeros would only be noise.
+if [[ $total_input_tokens -eq 0 ]]; then
+    auto_compact_segment="🗜️${placeholder}"
+fi
+
 auto_compact_link=$(osc8_link "statusline-auto-compact" "${claude_code_docs_url}/model-config#context-window-and-auto-compaction" "$auto_compact_segment")
 
 # Opus 5.5 is the expected model, so only a different one gets color and stands out.
