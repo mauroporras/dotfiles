@@ -840,7 +840,9 @@ if ! is_auto_compact_disabled; then
         auto_compact_emphasis="$bold"
     fi
 
-    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}${value_separator}${tokens_k}${italic}k${reset}"
+    # The payload doesn't carry the auto-compact window size, so the placeholder
+    # holds its slot until Claude Code exposes it.
+    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}${value_separator}${tokens_k}${italic}k${reset}/${placeholder}"
 fi
 
 auto_compact_link=$(osc8_link "statusline-auto-compact" "${claude_code_docs_url}/model-config#context-window-and-auto-compaction" "$auto_compact_segment")
