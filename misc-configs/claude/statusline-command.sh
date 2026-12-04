@@ -310,10 +310,14 @@ resolve_auto_compact_threshold() {
     printf '%s' "$retval"
 }
 
-# Stays empty when auto-compact is off or the window size is unknown.
+# Empty means auto-compact is off, while 0 means the window size isn't known yet,
+# so the segment can render zeros like the context one does.
 auto_compact_threshold=""
-if [[ $context_size -gt $auto_compact_reserve_tokens ]] && ! is_auto_compact_disabled; then
-    auto_compact_threshold=$(resolve_auto_compact_threshold)
+if ! is_auto_compact_disabled; then
+    auto_compact_threshold=0
+    if [[ $context_size -gt $auto_compact_reserve_tokens ]]; then
+        auto_compact_threshold=$(resolve_auto_compact_threshold)
+    fi
 fi
 
 # Not the payload's `used_percentage`: since Claude Code 2.1.336 that counts
@@ -917,7 +921,11 @@ auto_compact_segment="🗜️${placeholder}${value_separator}${tokens_k}${italic
 if [[ "$has_auto_compact" == "true" ]]; then
     # Can pass 100%: Claude Code raises the window for some sessions, and that
     # isn't visible from here.
-    auto_compact_pct=$((total_input_tokens * 100 / auto_compact_threshold))
+    auto_compact_pct=0
+    if [[ $auto_compact_threshold -gt 0 ]]; then
+        auto_compact_pct=$((total_input_tokens * 100 / auto_compact_threshold))
+    fi
+
     auto_compact_color=$(rate_limit_color "$auto_compact_pct")
     auto_compact_emphasis=""
     if [[ -n "$auto_compact_color" ]]; then
