@@ -240,6 +240,42 @@ is_auto_compact_disabled() {
 # it before 100% (e.g. ~92% on a 400k window).
 auto_compact_pct=$(echo "$input" | jq -r '.context_window.used_percentage // 0 | floor')
 
+# The payload has the percentage but not the window behind it, so this works
+# backwards. The percentage is rounded, so a plain division would jitter on every
+# turn; windows are round numbers in practice, so take the roundest one that could
+# have produced it. Prints nothing while several fit (the first few percent) or
+# once the percentage is clamped at 100.
+infer_auto_compact_window() {
+    if [[ $auto_compact_pct -lt 1 || $auto_compact_pct -ge 100 ]]; then
+        return
+    fi
+
+    # The windows that round to this percentage: pct - 0.5 to pct + 0.5, doubled
+    # to stay in integers.
+    local lowest=$((total_input_tokens * 200 / (2 * auto_compact_pct + 1)))
+    local highest=$((total_input_tokens * 200 / (2 * auto_compact_pct - 1)))
+
+    if [[ $highest -gt $context_size ]]; then
+        highest=$context_size
+    fi
+
+    local retval=""
+    local step
+    for step in 100000 50000 10000 1000; do
+        local match_count=$((highest / step - lowest / step))
+
+        if [[ $match_count -eq 1 ]]; then
+            retval=$((highest / step * step))
+        fi
+
+        if [[ $match_count -ge 1 ]]; then
+            break
+        fi
+    done
+
+    printf '%s' "$retval"
+}
+
 # Not the payload's `used_percentage`: since Claude Code 2.1.336 that counts
 # against the auto-compact window, while this segment sits next to the full one.
 context_pct=0
@@ -840,9 +876,17 @@ if ! is_auto_compact_disabled; then
         auto_compact_emphasis="$bold"
     fi
 
-    # The payload doesn't carry the auto-compact window size, so the placeholder
-    # holds its slot until Claude Code exposes it.
-    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}${value_separator}${tokens_k}${italic}k${reset}/${placeholder}"
+    auto_compact_window=$(infer_auto_compact_window)
+    auto_compact_window_display="$placeholder"
+    if [[ -n "$auto_compact_window" ]]; then
+        auto_compact_window_display="$((auto_compact_window / 1000))${italic}k${reset}"
+    fi
+
+    if [[ "$auto_compact_window" == "$context_size" ]]; then
+        auto_compact_window_display="$context_display"
+    fi
+
+    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}${value_separator}${tokens_k}${italic}k${reset}/${auto_compact_window_display}"
 fi
 
 auto_compact_link=$(osc8_link "statusline-auto-compact" "${claude_code_docs_url}/model-config#context-window-and-auto-compaction" "$auto_compact_segment")
