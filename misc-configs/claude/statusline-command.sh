@@ -565,19 +565,16 @@ if [[ "$prompt_cache_present" == "true" ]]; then
         prompt_cache_state=""
     fi
 
+    # A healthy ratio changes nothing you'd do, so the percentage only shows up
+    # when it's low enough to be colored, i.e. worth investigating.
     prompt_cache_hit_display=""
-    if [[ -n "$prompt_cache_hit_pct" ]]; then
-        prompt_cache_color=$(prompt_cache_hit_color "$prompt_cache_hit_pct")
-        prompt_cache_emphasis=""
-        if [[ -n "$prompt_cache_color" ]]; then
-            prompt_cache_emphasis="$bold"
-        fi
-
-        prompt_cache_hit_display="${prompt_cache_color}${prompt_cache_emphasis}${prompt_cache_hit_pct}%${reset}"
+    prompt_cache_color=$(prompt_cache_hit_color "$prompt_cache_hit_pct")
+    if [[ -n "$prompt_cache_color" ]]; then
+        prompt_cache_hit_display="${prompt_cache_color}${bold}${prompt_cache_hit_pct}%${reset}"
     fi
 
-    # A cold cache has no countdown and a missing ratio has no percentage, so
-    # the separator only appears when there are two values to split.
+    # A cold cache has no countdown and a healthy or missing ratio has no
+    # percentage, so the separator only appears when there are two values to split.
     prompt_cache_separator=""
     if [[ -n "$prompt_cache_hit_display" && -n "$prompt_cache_state" ]]; then
         prompt_cache_separator="$value_separator"
