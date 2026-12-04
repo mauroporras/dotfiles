@@ -201,8 +201,7 @@ focus_mode_segment="${focus_mode_icon}${focus_mode_display}"
 # echo "$input" > /tmp/statusline-debug.json
 
 # Input tokens only (fresh + cache writes + cache reads): that's what fills
-# the window and what the harness's own `used_percentage` counts, so adding
-# output tokens would make the auto-compact and context segments disagree.
+# the window. Both the auto-compact and context segments derive from this count.
 total_input_tokens=$(echo "$input" | jq -r '.context_window.total_input_tokens // 0')
 context_size=$(echo "$input" | jq -r '.context_window.context_window_size // 0')
 tokens_k=$((total_input_tokens / 1000))
@@ -317,10 +316,12 @@ if [[ $context_size -gt $auto_compact_reserve_tokens ]] && ! is_auto_compact_dis
     auto_compact_threshold=$(resolve_auto_compact_threshold)
 fi
 
-# The harness already reports how full the window is, so take its number rather
-# than re-deriving it from the token counts: it accounts for the same reserved
-# overhead the in-app /context view does, and stays correct if that math changes.
-context_pct=$(echo "$input" | jq -r '.context_window.used_percentage // 0 | floor')
+# Not the payload's `used_percentage`: since Claude Code 2.1.336 that counts
+# against the auto-compact window, while this segment sits next to the full one.
+context_pct=0
+if [[ $context_size -gt 0 ]]; then
+    context_pct=$((total_input_tokens * 100 / context_size))
+fi
 
 cd "$current_dir" 2> /dev/null || cd /
 
