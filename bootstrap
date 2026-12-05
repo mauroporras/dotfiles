@@ -18,6 +18,10 @@ ln -sf ~/dotfiles/lazy-lock.json .config/nvim/lazy-lock.json
 mkdir -p .config/ghostty
 ln -sf ~/dotfiles/misc-configs/ghostty/config.ghostty .config/ghostty/config
 
+# -- Rex --
+mkdir -p .config/rex
+ln -sf ~/dotfiles/misc-configs/rex/init.lua .config/rex/init.lua
+
 # -- K9s --
 # Requires K9S_CONFIG_DIR=~/.config/k9s (set in zsh/env_vars.zsh); otherwise
 # k9s defaults to ~/Library/Application Support/k9s on macOS.
