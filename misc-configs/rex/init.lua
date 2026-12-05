@@ -1,5 +1,9 @@
 -- Migrated from Ghostty (~/.config/ghostty/config).
--- cmd+y and cmd+k are left out on purpose, to keep Rex's own defaults on them.
+-- cmd+y is left out on purpose, to keep Rex's own default on it.
+
+-- Frees cmd+k for pane focus (below), matching the old Ghostty split navigation.
+rex.unbind("cmd+k", "session.switch")
+rex.bind("cmd+`", "session.switch")
 
 rex.bind("cmd+e", "client.scroll.lines", { count = 1 })
 
@@ -16,7 +20,9 @@ rex.bind("shift+cmd+j", "pane.split", { direction = "down" })
 rex.bind("shift+cmd+k", "pane.split", { direction = "up" })
 rex.bind("shift+cmd+l", "pane.split", { direction = "right" })
 
+rex.bind("cmd+h", "pane.focus", { direction = "left" })
 rex.bind("cmd+j", "pane.focus", { direction = "down" })
+rex.bind("cmd+k", "pane.focus", { direction = "up" })
 rex.bind("cmd+l", "pane.focus", { direction = "right" })
 
 rex.bind("ctrl+cmd+enter", "pane.zoom")
