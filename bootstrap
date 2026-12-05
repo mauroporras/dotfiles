@@ -21,6 +21,10 @@ ln -sf ~/dotfiles/misc-configs/ghostty/config.ghostty .config/ghostty/config
 # -- Rex --
 mkdir -p .config/rex
 ln -sf ~/dotfiles/misc-configs/rex/init.lua .config/rex/init.lua
+# init.lua has no font setting; the app keeps it in its own preferences.
+# Quit Rex before re-running, or it may write its in-memory values back over these.
+defaults write com.superlogical.rex Workspace.terminalFontName -string "JetBrains Mono NL"
+defaults write com.superlogical.rex Workspace.terminalFontPointSize -float 13
 
 # -- K9s --
 # Requires K9S_CONFIG_DIR=~/.config/k9s (set in zsh/env_vars.zsh); otherwise
