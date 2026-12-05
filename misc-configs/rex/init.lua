@@ -1,8 +1,8 @@
 -- Migrated from Ghostty (~/.config/ghostty/config).
 -- cmd+y is left out on purpose, to keep Rex's own default on it.
 
--- Frees cmd+k for pane focus (below), matching the old Ghostty split navigation.
-rex.unbind("cmd+k", "session.switch")
+-- The cmd+k pane focus binding below overrides Rex's session picker default,
+-- matching the old Ghostty split navigation, so the picker moves here.
 rex.bind("cmd+`", "session.switch")
 
 rex.bind("cmd+e", "client.scroll.lines", { count = 1 })
