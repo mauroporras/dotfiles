@@ -1,9 +1,5 @@
 -- Migrated from Ghostty (~/.config/ghostty/config).
 
--- The cmd+k pane focus binding below overrides Rex's session picker default,
--- matching the old Ghostty split navigation, so the picker moves here.
-rex.bind("cmd+s", "session.switch")
-
 rex.bind("cmd+e", "client.scroll.lines", { count = 1 })
 rex.bind("cmd+y", "client.scroll.lines", { count = -1 })
 
@@ -24,6 +20,10 @@ rex.bind("cmd+h", "pane.focus", { direction = "left" })
 rex.bind("cmd+j", "pane.focus", { direction = "down" })
 rex.bind("cmd+k", "pane.focus", { direction = "up" })
 rex.bind("cmd+l", "pane.focus", { direction = "right" })
+
+-- cmd+k above overrides Rex's session picker default, matching the old Ghostty
+-- split navigation, so the picker moves here.
+rex.bind("cmd+s", "session.switch")
 
 rex.bind("ctrl+cmd+enter", "pane.zoom")
 
