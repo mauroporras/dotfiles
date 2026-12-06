@@ -7,6 +7,10 @@ rex.bind("ctrl+j", "com.superlogical.terminal.write", { data = "\n" })
 rex.bind("ctrl+[", "com.superlogical.terminal.write", { data = "\27" })
 rex.bind("ctrl+i", "com.superlogical.terminal.write", { data = "\t" })
 
+-- Esc+CR is what agent CLIs like Claude Code read as "insert a newline" rather
+-- than "submit", since a plain shift+enter is indistinguishable from enter.
+rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\27\r" })
+
 rex.bind("cmd+e", "client.scroll.lines", { count = 1 })
 rex.bind("cmd+y", "client.scroll.lines", { count = -1 })
 
