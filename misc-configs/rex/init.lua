@@ -59,6 +59,7 @@ rex.bind("ctrl+cmd+enter", "pane.zoom")
 -- cmd+k above overrides Rex's session picker default, matching the old Ghostty
 -- split navigation, so the picker moves here.
 rex.bind("cmd+s", "session.switch")
+rex.bind("alt+cmd+r", "session.rename")
 
 -- Asymmetric: decrease is faster because you usually want to shrink quickly
 -- to fit more content, but grow back gradually to find the right size.
