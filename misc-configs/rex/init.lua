@@ -7,10 +7,6 @@ rex.bind("ctrl+j", "com.superlogical.terminal.write", { data = "\n" })
 rex.bind("ctrl+[", "com.superlogical.terminal.write", { data = "\27" })
 rex.bind("ctrl+i", "com.superlogical.terminal.write", { data = "\t" })
 
--- Esc+CR is what agent CLIs like Claude Code read as "insert a newline" rather
--- than "submit", since a plain shift+enter is indistinguishable from enter.
-rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\27\r" })
-
 rex.bind("cmd+e", "client.scroll.lines", { count = 1 })
 rex.bind("cmd+y", "client.scroll.lines", { count = -1 })
 
@@ -34,10 +30,6 @@ rex.bind("cmd+j", "pane.focus", { direction = "down" })
 rex.bind("cmd+k", "pane.focus", { direction = "up" })
 rex.bind("cmd+l", "pane.focus", { direction = "right" })
 
--- cmd+k above overrides Rex's session picker default, matching the old Ghostty
--- split navigation, so the picker moves here.
-rex.bind("cmd+s", "session.switch")
-
 -- Wider steps sideways, as in Ghostty, since panes are wider than they are tall.
 rex.bind("ctrl+cmd+h", "pane.resize", { direction = "left", amount = 10 })
 rex.bind("ctrl+cmd+j", "pane.resize", { direction = "down", amount = 5 })
@@ -46,5 +38,13 @@ rex.bind("ctrl+cmd+l", "pane.resize", { direction = "right", amount = 10 })
 
 rex.bind("ctrl+cmd+enter", "pane.zoom")
 
+-- cmd+k above overrides Rex's session picker default, matching the old Ghostty
+-- split navigation, so the picker moves here.
+rex.bind("cmd+s", "session.switch")
+
 rex.bind("shift+cmd+-", "client.font.decrease")
 rex.bind("shift+cmd+0", "client.font.reset")
+
+-- Esc+CR is what agent CLIs like Claude Code read as "insert a newline" rather
+-- than "submit", since a plain shift+enter is indistinguishable from enter.
+rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\27\r" })
