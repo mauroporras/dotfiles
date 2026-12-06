@@ -133,8 +133,15 @@ taketemp() {
 # Avoid "unknown terminal type" errors on remote hosts.
 # A function, not an alias: zsh completes an alias as the command it expands
 # to (`ghostty`), which drops ssh's hostname completion.
+# Falls back to plain ssh where `ghostty` is not on PATH (e.g. other terminals
+# such as Rex), which would otherwise fail with "command not found".
 ssh() {
-  ghostty +ssh -- "$@"
+  if (( $+commands[ghostty] )); then
+    ghostty +ssh -- "$@"
+    return
+  fi
+
+  command ssh "$@"
 }
 
 # Copy the full working directory path to the clipboard.
