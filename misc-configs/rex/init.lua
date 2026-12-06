@@ -9,9 +9,6 @@
 -- rex.bind("cmd+d", "com.superlogical.terminal.write", { data = "\4" })
 -- Suspend process (replaces Ctrl+Z)
 -- rex.bind("cmd+z", "com.superlogical.terminal.write", { data = "\26" })
-
--- Send the classic control bytes, so these keys keep acting as CR, LF, Esc, and
--- Tab even in programs that turn on an enhanced keyboard protocol.
 -- CR
 rex.bind("ctrl+m", "com.superlogical.terminal.write", { data = "\r" })
 -- LF
@@ -28,6 +25,7 @@ rex.bind("home", "client.scroll.top")
 rex.bind("end", "client.scroll.bottom")
 
 -- Press ctrl+l first, then this.
+-- Chaining text:\x0C before clear_screen was tried and didn't work.
 rex.bind("shift+cmd+r", "com.superlogical.terminal.clear")
 
 rex.bind("shift+cmd+t", "client.quick_terminal.toggle")
@@ -48,7 +46,6 @@ rex.bind("cmd+k", "pane.focus", { direction = "up" })
 rex.bind("cmd+l", "pane.focus", { direction = "right" })
 
 -- Resize splits
--- Wider steps sideways, as in Ghostty, since panes are wider than they are tall.
 rex.bind("ctrl+cmd+h", "pane.resize", { direction = "left", amount = 10 })
 rex.bind("ctrl+cmd+j", "pane.resize", { direction = "down", amount = 5 })
 rex.bind("ctrl+cmd+k", "pane.resize", { direction = "up", amount = 5 })
@@ -70,7 +67,5 @@ rex.bind("cmd+s", "session.switch")
 rex.bind("shift+cmd+-", "client.font.decrease")
 rex.bind("shift+cmd+0", "client.font.reset")
 
--- Esc+CR is what agent CLIs like Claude Code read as "insert a newline" rather
--- than "submit", since a plain shift+enter is indistinguishable from enter.
 rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\27\r" })
 -- }}}
