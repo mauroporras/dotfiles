@@ -53,6 +53,7 @@ rex.bind("ctrl+cmd+h", "pane.resize", { direction = "left", amount = 10 })
 rex.bind("ctrl+cmd+j", "pane.resize", { direction = "down", amount = 5 })
 rex.bind("ctrl+cmd+k", "pane.resize", { direction = "up", amount = 5 })
 rex.bind("ctrl+cmd+l", "pane.resize", { direction = "right", amount = 10 })
+rex.bind("ctrl+cmd+=", "pane.balance")
 
 rex.bind("ctrl+cmd+enter", "pane.zoom")
 
