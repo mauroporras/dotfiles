@@ -101,7 +101,9 @@ keybind = shift+cmd+r=clear_screen
 # from the file instead of a pasted wall of text.
 keybind = shift+cmd+s=write_screen_file:copy
 
-keybind = shift+cmd+t=toggle_quick_terminal
+# Not shift+cmd+t: that is Ghostty's default undo (reopen what was last closed),
+# and keeping it matches Rex, where the same key is undo close.
+keybind = ctrl+cmd+t=toggle_quick_terminal
 
 keybind = shift+ctrl+comma=move_tab:-1
 keybind = shift+ctrl+period=move_tab:1

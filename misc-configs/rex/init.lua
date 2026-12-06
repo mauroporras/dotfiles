@@ -28,7 +28,9 @@ rex.bind("end", "client.scroll.bottom")
 -- Chaining text:\x0C before clear_screen was tried and didn't work.
 rex.bind("shift+cmd+r", "com.superlogical.terminal.clear")
 
-rex.bind("shift+cmd+t", "client.quick_terminal.toggle")
+-- Not shift+cmd+t: that's Rex's default undo close (reopen the last closed
+-- pane), and keeping it matches Ghostty, where the same key is undo.
+rex.bind("ctrl+cmd+t", "client.quick_terminal.toggle")
 
 rex.bind("ctrl+shift+,", "client.tab.move", { direction = "backward" })
 rex.bind("ctrl+shift+.", "client.tab.move", { direction = "forward" })
