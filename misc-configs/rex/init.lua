@@ -38,6 +38,12 @@ rex.bind("cmd+l", "pane.focus", { direction = "right" })
 -- split navigation, so the picker moves here.
 rex.bind("cmd+s", "session.switch")
 
+-- Wider steps sideways, as in Ghostty, since panes are wider than they are tall.
+rex.bind("ctrl+cmd+h", "pane.resize", { direction = "left", amount = 10 })
+rex.bind("ctrl+cmd+j", "pane.resize", { direction = "down", amount = 5 })
+rex.bind("ctrl+cmd+k", "pane.resize", { direction = "up", amount = 5 })
+rex.bind("ctrl+cmd+l", "pane.resize", { direction = "right", amount = 10 })
+
 rex.bind("ctrl+cmd+enter", "pane.zoom")
 
 rex.bind("shift+cmd+-", "client.font.decrease")
