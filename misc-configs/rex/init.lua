@@ -40,6 +40,7 @@ rex.bind("shift+cmd+h", "pane.split", { direction = "left" })
 rex.bind("shift+cmd+j", "pane.split", { direction = "down" })
 rex.bind("shift+cmd+k", "pane.split", { direction = "up" })
 rex.bind("shift+cmd+l", "pane.split", { direction = "right" })
+rex.bind("shift+cmd+f", "pane.new_floating")
 
 -- Move between splits
 rex.bind("cmd+h", "pane.focus", { direction = "left" })
