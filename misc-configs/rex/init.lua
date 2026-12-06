@@ -1,6 +1,6 @@
 -- Migrated from Ghostty (~/.config/ghostty/config).
 
--- Custom Keybindings
+-- Custom Keybindings {{{
 
 -- Use Cmd instead of Ctrl for terminal signals (more ergonomic on macOS)
 -- Interrupt process (replaces Ctrl+C)
@@ -72,3 +72,4 @@ rex.bind("shift+cmd+0", "client.font.reset")
 -- Esc+CR is what agent CLIs like Claude Code read as "insert a newline" rather
 -- than "submit", since a plain shift+enter is indistinguishable from enter.
 rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\27\r" })
+-- }}}
