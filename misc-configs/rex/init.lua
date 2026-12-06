@@ -60,6 +60,10 @@ rex.bind("ctrl+cmd+enter", "pane.zoom")
 -- split navigation, so the picker moves here.
 rex.bind("cmd+s", "session.switch")
 rex.bind("alt+cmd+r", "session.rename")
+-- Brackets step through every level in Rex: cmd for panes, shift+cmd for tabs,
+-- alt+cmd for history, so ctrl+cmd takes sessions.
+rex.bind("ctrl+cmd+[", "session.previous")
+rex.bind("ctrl+cmd+]", "session.next")
 
 -- Asymmetric: decrease is faster because you usually want to shrink quickly
 -- to fit more content, but grow back gradually to find the right size.
