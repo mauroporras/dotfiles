@@ -19,6 +19,8 @@ rex.bind("end", "client.scroll.bottom")
 
 rex.bind("shift+cmd+r", "com.superlogical.terminal.clear")
 
+rex.bind("shift+cmd+t", "client.quick_terminal.toggle")
+
 rex.bind("ctrl+shift+,", "client.tab.move", { direction = "backward" })
 rex.bind("ctrl+shift+.", "client.tab.move", { direction = "forward" })
 
