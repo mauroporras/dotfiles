@@ -1,5 +1,12 @@
 -- Migrated from Ghostty (~/.config/ghostty/config).
 
+-- Send the classic control bytes, so these keys keep acting as CR, LF, Esc, and
+-- Tab even in programs that turn on an enhanced keyboard protocol.
+rex.bind("ctrl+m", "com.superlogical.terminal.write", { data = "\r" })
+rex.bind("ctrl+j", "com.superlogical.terminal.write", { data = "\n" })
+rex.bind("ctrl+[", "com.superlogical.terminal.write", { data = "\27" })
+rex.bind("ctrl+i", "com.superlogical.terminal.write", { data = "\t" })
+
 rex.bind("cmd+e", "client.scroll.lines", { count = 1 })
 rex.bind("cmd+y", "client.scroll.lines", { count = -1 })
 
