@@ -5,13 +5,8 @@ rex.bind("cmd+s", "session.switch")
 
 rex.bind("alt+cmd+r", "session.rename")
 
--- Brackets step through every level in Rex:
--- cmd for panes
--- shift+cmd for tabs
--- alt+cmd for history
--- So ctrl+cmd takes sessions.
-rex.bind("ctrl+cmd+[", "session.previous")
-rex.bind("ctrl+cmd+]", "session.next")
+rex.bind("cmd+[", "session.previous")
+rex.bind("cmd+]", "session.next")
 
 -- CR
 rex.bind("ctrl+m", "com.superlogical.terminal.write", { data = "\r" })
