@@ -70,13 +70,6 @@ notify-on-command-finish-after = 1s
 
 # Custom Keybindings {{{
 
-# Use Cmd instead of Ctrl for terminal signals (more ergonomic on macOS)
-# Interrupt process (replaces Ctrl+C)
-# keybind = cmd+c=text:\x03
-# Send EOF (replaces Ctrl+D)
-# keybind = cmd+d=text:\x04
-# Suspend process (replaces Ctrl+Z)
-# keybind = cmd+z=text:\x1A
 # CR
 keybind = ctrl+m=text:\x0D
 # LF

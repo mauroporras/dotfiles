@@ -11,13 +11,6 @@ rex.bind("alt+cmd+r", "session.rename")
 rex.bind("ctrl+cmd+[", "session.previous")
 rex.bind("ctrl+cmd+]", "session.next")
 
--- Use Cmd instead of Ctrl for terminal signals (more ergonomic on macOS)
--- Interrupt process (replaces Ctrl+C)
--- rex.bind("cmd+c", "com.superlogical.terminal.write", { data = "\3" })
--- Send EOF (replaces Ctrl+D)
--- rex.bind("cmd+d", "com.superlogical.terminal.write", { data = "\4" })
--- Suspend process (replaces Ctrl+Z)
--- rex.bind("cmd+z", "com.superlogical.terminal.write", { data = "\26" })
 -- CR
 rex.bind("ctrl+m", "com.superlogical.terminal.write", { data = "\r" })
 -- LF
