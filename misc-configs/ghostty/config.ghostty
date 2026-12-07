@@ -136,7 +136,7 @@ keybind = ctrl+cmd+enter=toggle_split_zoom
 # keybind = cmd+-=decrease_font_size:4
 # keybind = cmd+==increase_font_size:2
 
-# The all: prefix applies the action to every surface, so splits stay in sync
+# The `all:` prefix applies the action to every surface, so splits stay in sync
 # instead of only the focused one resizing.
 keybind = all:shift+cmd+-=decrease_font_size:1
 keybind = all:shift+cmd+==increase_font_size:1
