@@ -20,8 +20,8 @@ return {
       hovered_buffer = {},
       hovered_buffer_in_same_directory = {},
     },
-    floating_window_scaling_factor = 1,
-    yazi_floating_window_border = "none",
+    floating_window_scaling_factor = 0.8,
+    yazi_floating_window_border = "rounded",
   },
   keys = {
     {
