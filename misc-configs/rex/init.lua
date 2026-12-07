@@ -24,9 +24,12 @@ rex.bind("cmd+y", "client.scroll.lines", { count = -1 })
 rex.bind("home", "client.scroll.top")
 rex.bind("end", "client.scroll.bottom")
 
--- Press ctrl+l first, then this.
--- Chaining text:\x0C before clear_screen was tried and didn't work.
-rex.bind("shift+cmd+r", "com.superlogical.terminal.clear")
+-- Reset rather than clear: clear keeps the modes a crashed program leaves
+-- behind (hidden cursor, mouse tracking, no autowrap), so it can't fix a
+-- garbled pane. Reset also blanks the prompt, so press enter or ctrl+l
+-- afterwards to redraw it. Avoid it inside a full-screen app (less, vim):
+-- it drops the alternate screen and the app's repaints leave junk behind.
+rex.bind("shift+cmd+r", "com.superlogical.terminal.reset")
 
 -- Not shift+cmd+t: that's Rex's default undo close (reopen the last closed
 -- pane), and keeping it matches Ghostty, where the same key is undo.
