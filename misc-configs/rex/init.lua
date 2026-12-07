@@ -28,8 +28,7 @@ rex.bind("cmd+y", "client.scroll.lines", { count = -1 })
 -- it drops the alternate screen and the app's repaints leave junk behind.
 rex.bind("shift+cmd+r", "com.superlogical.terminal.reset")
 
--- Not shift+cmd+t: that's Rex's default undo close (reopen the last closed
--- pane), and keeping it matches Ghostty, where the same key is undo.
+-- Not shift+cmd+t: that's Rex's default undo close
 rex.bind("ctrl+cmd+t", "client.quick_terminal.toggle")
 
 rex.bind("ctrl+shift+,", "client.tab.move", { direction = "backward" })
