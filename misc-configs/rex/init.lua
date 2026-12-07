@@ -74,6 +74,4 @@ rex.bind("alt+cmd+r", "session.rename")
 -- alt+cmd for history, so ctrl+cmd takes sessions.
 rex.bind("ctrl+cmd+[", "session.previous")
 rex.bind("ctrl+cmd+]", "session.next")
-
-rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\27\r" })
 -- }}}
