@@ -75,14 +75,5 @@ rex.bind("alt+cmd+r", "session.rename")
 rex.bind("ctrl+cmd+[", "session.previous")
 rex.bind("ctrl+cmd+]", "session.next")
 
--- Asymmetric: decrease is faster because you usually want to shrink quickly
--- to fit more content, but grow back gradually to find the right size.
--- Not possible in Rex yet: its font actions take no step size.
--- rex.bind("cmd+-", "client.font.decrease")
--- rex.bind("cmd+=", "client.font.increase")
-
-rex.bind("shift+cmd+-", "client.font.decrease")
-rex.bind("shift+cmd+0", "client.font.reset")
-
 rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\27\r" })
 -- }}}
