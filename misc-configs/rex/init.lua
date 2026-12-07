@@ -1,6 +1,15 @@
--- Migrated from Ghostty (~/.config/ghostty/config).
-
 -- Custom Keybindings {{{
+
+-- We use cmd+k (Rex's session picker default) to move to split up
+rex.bind("cmd+s", "session.switch")
+rex.bind("alt+cmd+r", "session.rename")
+-- Brackets step through every level in Rex:
+-- cmd for panes
+-- shift+cmd for tabs
+-- alt+cmd for history
+-- So ctrl+cmd takes sessions.
+rex.bind("ctrl+cmd+[", "session.previous")
+rex.bind("ctrl+cmd+]", "session.next")
 
 -- Use Cmd instead of Ctrl for terminal signals (more ergonomic on macOS)
 -- Interrupt process (replaces Ctrl+C)
@@ -61,15 +70,4 @@ rex.bind("ctrl+shift+cmd+h", "pane.move", { direction = "left" })
 rex.bind("ctrl+shift+cmd+j", "pane.move", { direction = "down" })
 rex.bind("ctrl+shift+cmd+k", "pane.move", { direction = "up" })
 rex.bind("ctrl+shift+cmd+l", "pane.move", { direction = "right" })
-
--- We use cmd+k (Rex's session picker default) to move to split up
-rex.bind("cmd+s", "session.switch")
-rex.bind("alt+cmd+r", "session.rename")
--- Brackets step through every level in Rex:
--- cmd for panes
--- shift+cmd for tabs
--- alt+cmd for history
--- So ctrl+cmd takes sessions.
-rex.bind("ctrl+cmd+[", "session.previous")
-rex.bind("ctrl+cmd+]", "session.next")
 -- }}}
