@@ -55,6 +55,12 @@ rex.bind("ctrl+cmd+k", "pane.resize", { direction = "up", amount = 5 })
 rex.bind("ctrl+cmd+l", "pane.resize", { direction = "right", amount = 10 })
 rex.bind("ctrl+cmd+=", "pane.balance")
 
+-- Move splits
+rex.bind("ctrl+shift+cmd+h", "pane.move", { direction = "left" })
+rex.bind("ctrl+shift+cmd+j", "pane.move", { direction = "down" })
+rex.bind("ctrl+shift+cmd+k", "pane.move", { direction = "up" })
+rex.bind("ctrl+shift+cmd+l", "pane.move", { direction = "right" })
+
 rex.bind("ctrl+cmd+enter", "pane.zoom")
 
 -- cmd+k above overrides Rex's session picker default, matching the old Ghostty
