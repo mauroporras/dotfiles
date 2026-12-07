@@ -21,9 +21,6 @@ rex.bind("ctrl+i", "com.superlogical.terminal.write", { data = "\t" })
 rex.bind("cmd+e", "client.scroll.lines", { count = 1 })
 rex.bind("cmd+y", "client.scroll.lines", { count = -1 })
 
-rex.bind("home", "client.scroll.top")
-rex.bind("end", "client.scroll.bottom")
-
 -- Reset rather than clear: clear keeps the modes a crashed program leaves
 -- behind (hidden cursor, mouse tracking, no autowrap), so it can't fix a
 -- garbled pane. Reset also blanks the prompt, so press enter or ctrl+l
