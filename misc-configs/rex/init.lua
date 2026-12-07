@@ -2,7 +2,9 @@
 
 -- We use cmd+k (Rex's session picker default) to move to split up
 rex.bind("cmd+s", "session.switch")
+
 rex.bind("alt+cmd+r", "session.rename")
+
 -- Brackets step through every level in Rex:
 -- cmd for panes
 -- shift+cmd for tabs
