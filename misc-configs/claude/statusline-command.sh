@@ -633,6 +633,18 @@ rate_limit_color() {
     fi
 }
 
+# Auto-compact only matters near the trigger, so it warns later than the
+# rate-limit meters do.
+auto_compact_color() {
+    local pct=$1
+
+    if [[ -n "$pct" && $pct -ge 90 ]]; then
+        echo "$red"
+    elif [[ -n "$pct" && $pct -ge 70 ]]; then
+        echo "$yellow"
+    fi
+}
+
 # Green marks the one state that says the PR is ready to land; pending and
 # unknown stay in the default foreground.
 pr_review_color() {
@@ -867,9 +879,9 @@ context_link=$(osc8_link "statusline-context" "${claude_code_docs_url}/context-w
 # Keeps the token count when auto-compact is off, since no other segment shows it.
 auto_compact_segment="🗜️${placeholder}${value_separator}${tokens_k}${italic}k${reset}"
 if ! is_auto_compact_disabled; then
-    auto_compact_color=$(rate_limit_color "$auto_compact_pct")
+    auto_compact_pct_color=$(auto_compact_color "$auto_compact_pct")
     auto_compact_emphasis=""
-    if [[ -n "$auto_compact_color" ]]; then
+    if [[ -n "$auto_compact_pct_color" ]]; then
         auto_compact_emphasis="$bold"
     fi
 
@@ -883,7 +895,7 @@ if ! is_auto_compact_disabled; then
         auto_compact_window_display="$context_display"
     fi
 
-    auto_compact_segment="🗜️${auto_compact_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}/${auto_compact_window_display}"
+    auto_compact_segment="🗜️${auto_compact_pct_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}/${auto_compact_window_display}"
 fi
 
 # Nothing is measured before the first response or right after a compaction, so
