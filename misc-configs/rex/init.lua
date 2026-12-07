@@ -62,12 +62,14 @@ rex.bind("ctrl+shift+cmd+j", "pane.move", { direction = "down" })
 rex.bind("ctrl+shift+cmd+k", "pane.move", { direction = "up" })
 rex.bind("ctrl+shift+cmd+l", "pane.move", { direction = "right" })
 
--- cmd+k above overrides Rex's session picker default, matching the old Ghostty
--- split navigation, so the picker moves here.
+-- We use cmd+k (Rex's session picker default) to move to split up
 rex.bind("cmd+s", "session.switch")
 rex.bind("alt+cmd+r", "session.rename")
--- Brackets step through every level in Rex: cmd for panes, shift+cmd for tabs,
--- alt+cmd for history, so ctrl+cmd takes sessions.
+-- Brackets step through every level in Rex:
+-- cmd for panes
+-- shift+cmd for tabs
+-- alt+cmd for history
+-- So ctrl+cmd takes sessions.
 rex.bind("ctrl+cmd+[", "session.previous")
 rex.bind("ctrl+cmd+]", "session.next")
 -- }}}
