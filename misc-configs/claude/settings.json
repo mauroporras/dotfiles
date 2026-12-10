@@ -94,7 +94,9 @@
 
   "//agentPushNotifEnabled": "Sometimes they're useful. Just learn to ignore them",
   "_agentPushNotifEnabled": false,
-  "_preferredNotifChannel": "terminal_bell",
+
+  "//preferredNotifChannel": "Rex isn't auto-detected, so the default \"auto\" sent nothing. Rex renders Ghostty's OSC 777. Notifications are skipped while the terminal is focused",
+  "preferredNotifChannel": "ghostty",
 
   "//keybindingFlavor": "It was not deleting word by word",
   "_keybindingFlavor": "readline",
