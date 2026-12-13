@@ -23,6 +23,7 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
 
     "aws-core@agent-toolkit-for-aws": true,
+    "i-have-adhd@i-have-adhd": true,
 
     "cc-plugin-tips@builtin": false,
     "cc-plugin-verbs@builtin": false,
@@ -34,6 +35,12 @@
       "source": {
         "source": "github",
         "repo": "aws/agent-toolkit-for-aws"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
       }
     }
   },
