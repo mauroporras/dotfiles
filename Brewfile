@@ -90,7 +90,7 @@ cask "google-chrome"
 cask "postgres-app" # https://postgresapp.com
 cask "rectangle"
 cask "rex-app" # Terminal multiplexer with persistent sessions: https://www.superlogical.com/rex
-cask "tailscale-app" # https://tailscale.com
+cask "tailscale-app" # Mesh VPN: https://tailscale.com
 # cask "redis-insight" # Replaced by valkey-admin
 cask "valkey-admin"
 cask "wireshark-app" # GUI + ChmodBPF for non-root packet capture
