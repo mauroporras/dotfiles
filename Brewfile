@@ -45,6 +45,7 @@ brew "awscli"
 cask "session-manager-plugin" # Needed by `aws ssm start-session`
 cask "claude-code@latest"
 brew "direnv"
+cask "gcloud-cli" # Google Cloud SDK
 cask "go-task/tap/go-task"
 brew "golang-migrate"
 brew "hashicorp/tap/terraform"
