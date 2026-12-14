@@ -72,6 +72,7 @@ brew "valkey"
 
 # Networking & HTTP
 brew "cloudflared" # Cloudflare Tunnel client
+brew "curl"
 brew "httpie"
 brew "nmap"
 brew "swaks"
