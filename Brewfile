@@ -80,6 +80,7 @@ brew "wget"
 
 # Recording & media
 brew "asciinema"
+brew "imagemagick"
 
 # GUI apps
 cask "bruno" # https://www.usebruno.com
