@@ -43,7 +43,7 @@ brew "zlib"
 brew "awscli"
 cask "session-manager-plugin" # Needed by `aws ssm start-session`
 brew "direnv"
-brew "go-task/tap/go-task"
+cask "go-task/tap/go-task"
 brew "golang-migrate"
 brew "hashicorp/tap/terraform"
 brew "openspec" # Spec-driven development: https://formulae.brew.sh/formula/openspec
