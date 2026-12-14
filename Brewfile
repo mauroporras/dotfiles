@@ -46,7 +46,7 @@ cask "session-manager-plugin" # Needed by `aws ssm start-session`
 cask "claude-code@latest"
 brew "direnv"
 cask "gcloud-cli" # Google Cloud SDK
-cask "go-task/tap/go-task"
+brew "go-task" # Task runner (`task`). Core formula, not go-task/tap: avoids the untrusted-tap error
 brew "golang-migrate"
 brew "hashicorp/tap/terraform"
 brew "openspec" # Spec-driven development: https://formulae.brew.sh/formula/openspec
