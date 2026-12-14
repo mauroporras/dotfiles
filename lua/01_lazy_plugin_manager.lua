@@ -42,6 +42,10 @@ require("lazy").setup({
     enabled = true,
     frequency = ONE_DAY * 7,
   },
+  -- No plugin needs luarocks.
+  -- This stops `:checkhealth lazy` from reporting the
+  -- missing hererocks fallback.
+  rocks = { enabled = false },
 })
 
 -- vim:foldmethod=marker
