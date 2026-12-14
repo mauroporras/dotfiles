@@ -76,6 +76,7 @@ brew "curl"
 brew "httpie"
 brew "nmap"
 brew "swaks"
+brew "wget"
 
 # Recording & media
 brew "asciinema"
