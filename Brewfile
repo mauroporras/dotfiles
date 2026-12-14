@@ -59,7 +59,7 @@ brew "stylua"
 
 # Kubernetes & containers
 brew "k3d"
-brew "derailed/k9s/k9s"
+brew "k9s"
 brew "kubectl"
 brew "kubectx" # Also provides kubens
 
