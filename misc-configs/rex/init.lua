@@ -41,10 +41,10 @@ rex.bind("shift+cmd+l", "pane.split", { direction = "right" })
 rex.bind("shift+cmd+f", "pane.new_floating")
 
 -- Move between splits
-rex.bind("cmd+h", "pane.focus", { direction = "left" })
-rex.bind("cmd+j", "pane.focus", { direction = "down" })
-rex.bind("cmd+k", "pane.focus", { direction = "up" })
-rex.bind("cmd+l", "pane.focus", { direction = "right" })
+rex.bind("cmd+h", "pane.focus", { direction = "left", wrap = false })
+rex.bind("cmd+j", "pane.focus", { direction = "down", wrap = false })
+rex.bind("cmd+k", "pane.focus", { direction = "up", wrap = false })
+rex.bind("cmd+l", "pane.focus", { direction = "right", wrap = false })
 
 -- Resize splits
 rex.bind("ctrl+cmd+h", "pane.resize", { direction = "left", amount = 10 })
