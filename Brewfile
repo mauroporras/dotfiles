@@ -17,6 +17,7 @@ brew "fd"
 brew "fzf"
 brew "gnupg"
 brew "less"
+brew "mddog" # Terminal Markdown viewer: https://mddog.dev
 brew "ripgrep"
 brew "tree"
 brew "visidata" # Terminal spreadsheet multitool: https://www.visidata.org
