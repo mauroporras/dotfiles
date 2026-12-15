@@ -17,6 +17,7 @@ alias 8='cd -8'
 alias 9='cd -9'
 
 # Claude Code {{{
+# Save xhigh for architecture, migrations, concurrency, or vague requirements.
 # Advisor is the next model up; Fable is the top tier, so it runs without one.
 alias aitop='claude --model fable --effort xhigh'
 
