@@ -236,9 +236,21 @@ is_auto_compact_disabled() {
 
 # The harness resolves the auto-compact window itself (managed settings, flags,
 # and mid-session raises included), so take its number rather than re-deriving it.
-# It counts against the window, and compaction fires a bit below that, so expect
-# it before 100% (e.g. ~92% on a 400k window).
+# It counts against the window, and compaction fires a bit below that.
 auto_compact_pct=$(echo "$input" | jq -r '.context_window.used_percentage // 0 | floor')
+
+# Where compaction fires, as a percentage of the auto-compact window. The payload
+# doesn't report it, so this was read off a live session (the harness said "2%
+# until auto-compact" at 90%). Revisit if the meter stops landing on 100% right
+# when compaction fires.
+auto_compact_trigger_pct=92
+
+# Rescaled so 100% means "compacting now": a raw 90% that is really 2% from the
+# trigger otherwise reads as 10% of headroom.
+auto_compact_progress_pct=$((auto_compact_pct * 100 / auto_compact_trigger_pct))
+if [[ $auto_compact_progress_pct -gt 100 ]]; then
+    auto_compact_progress_pct=100
+fi
 
 # The payload has the percentage but not the window behind it, so this works
 # backwards. The percentage is rounded, so a plain division would jitter on every
@@ -879,23 +891,22 @@ context_link=$(osc8_link "statusline-context" "${claude_code_docs_url}/context-w
 # Keeps the token count when auto-compact is off, since no other segment shows it.
 auto_compact_segment="🗜️${placeholder}${value_separator}${tokens_k}${italic}k${reset}"
 if ! is_auto_compact_disabled; then
-    auto_compact_pct_color=$(auto_compact_color "$auto_compact_pct")
+    auto_compact_pct_color=$(auto_compact_color "$auto_compact_progress_pct")
     auto_compact_emphasis=""
     if [[ -n "$auto_compact_pct_color" ]]; then
         auto_compact_emphasis="$bold"
     fi
 
+    # The denominator is the trigger point, not the window, so the percentage
+    # beside it reads as a plain fraction of it.
     auto_compact_window=$(infer_auto_compact_window)
-    auto_compact_window_display="$placeholder"
+    auto_compact_trigger_display="$placeholder"
     if [[ -n "$auto_compact_window" ]]; then
-        auto_compact_window_display="$((auto_compact_window / 1000))${italic}k${reset}"
+        auto_compact_trigger_k=$((auto_compact_window * auto_compact_trigger_pct / 100 / 1000))
+        auto_compact_trigger_display="${auto_compact_trigger_k}${italic}k${reset}"
     fi
 
-    if [[ "$auto_compact_window" == "$context_size" ]]; then
-        auto_compact_window_display="$context_display"
-    fi
-
-    auto_compact_segment="🗜️${auto_compact_pct_color}${auto_compact_emphasis}${auto_compact_pct}%${reset}/${auto_compact_window_display}"
+    auto_compact_segment="🗜️${auto_compact_pct_color}${auto_compact_emphasis}${auto_compact_progress_pct}%${reset}/${auto_compact_trigger_display}"
 fi
 
 # Nothing is measured before the first response or right after a compaction, so
