@@ -239,18 +239,11 @@ is_auto_compact_disabled() {
 # It counts against the window, and compaction fires a bit below that.
 auto_compact_pct=$(echo "$input" | jq -r '.context_window.used_percentage // 0 | floor')
 
-# Where compaction fires, as a percentage of the auto-compact window. The payload
-# doesn't report it, so this was read off a live session (the harness said "2%
-# until auto-compact" at 90%). Revisit if the meter stops landing on 100% right
-# when compaction fires.
-auto_compact_trigger_pct=92
-
-# Rescaled so 100% means "compacting now": a raw 90% that is really 2% from the
-# trigger otherwise reads as 10% of headroom.
-auto_compact_progress_pct=$((auto_compact_pct * 100 / auto_compact_trigger_pct))
-if [[ $auto_compact_progress_pct -gt 100 ]]; then
-    auto_compact_progress_pct=100
-fi
+# Compaction fires a fixed number of tokens below the auto-compact window, not at
+# a percentage of it. The docs give 400k -> 367k and 1M -> 967k, and past auto
+# compactions in transcripts (`compactMetadata.preTokens`) landed at 367,138 to
+# 372,115. Revisit if the meter stops landing on ~100% when compaction fires.
+auto_compact_reserve_tokens=33000
 
 # The payload has the percentage but not the window behind it, so this works
 # backwards. The percentage is rounded, so a plain division would jitter on every
@@ -287,6 +280,43 @@ infer_auto_compact_window() {
 
     printf '%s' "$retval"
 }
+
+# Fallback for the first few percent, where several windows fit the rounded
+# percentage: the unrounded estimate is off by at most a few thousand tokens,
+# which only matters for the progress, so the trigger display stays a placeholder.
+estimate_auto_compact_window() {
+    local retval=0
+
+    if [[ $auto_compact_pct -ge 1 ]]; then
+        retval=$((total_input_tokens * 100 / auto_compact_pct))
+    fi
+
+    printf '%s' "$retval"
+}
+
+# Exact token counts against the trigger, so the meter moves smoothly instead of
+# stepping with the harness's rounded percentage. Deliberately not clamped: it
+# reads past 100% in the turn that crosses the trigger, right before compaction.
+compute_auto_compact_progress_pct() {
+    local trigger_tokens=$1
+    local retval=0
+
+    if [[ $trigger_tokens -gt 0 ]]; then
+        retval=$((total_input_tokens * 100 / trigger_tokens))
+    fi
+
+    printf '%s' "$retval"
+}
+
+auto_compact_window=$(infer_auto_compact_window)
+auto_compact_trigger_tokens=0
+if [[ -n "$auto_compact_window" ]]; then
+    auto_compact_trigger_tokens=$((auto_compact_window - auto_compact_reserve_tokens))
+else
+    auto_compact_trigger_tokens=$(($(estimate_auto_compact_window) - auto_compact_reserve_tokens))
+fi
+
+auto_compact_progress_pct=$(compute_auto_compact_progress_pct "$auto_compact_trigger_tokens")
 
 # Not the payload's `used_percentage`: since Claude Code 2.1.336 that counts
 # against the auto-compact window, while this segment sits next to the full one.
@@ -899,10 +929,9 @@ if ! is_auto_compact_disabled; then
 
     # The denominator is the trigger point, not the window, so the percentage
     # beside it reads as a plain fraction of it.
-    auto_compact_window=$(infer_auto_compact_window)
     auto_compact_trigger_display="$placeholder"
     if [[ -n "$auto_compact_window" ]]; then
-        auto_compact_trigger_k=$((auto_compact_window * auto_compact_trigger_pct / 100 / 1000))
+        auto_compact_trigger_k=$((auto_compact_trigger_tokens / 1000))
         auto_compact_trigger_display="${auto_compact_trigger_k}${italic}k${reset}"
     fi
 
