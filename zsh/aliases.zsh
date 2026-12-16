@@ -152,5 +152,8 @@ alias tfo='terraform output'
 # }}}
 
 # Viewers {{{
+# Forces the log grammar so timestamps, levels, and IPs are highlighted even
+# when the file extension (e.g. .txt, .out) gives bat no hint.
+alias vlog='bat --paging=always -l log'
 alias vmd='mdd'
 # }}}
