@@ -1,6 +1,9 @@
 export EDITOR='nvim'
 export LC_COLLATE=C
 export LESS='-R -i'
+# Colored man pages via bat. `col -bx` strips man's backspace overstrikes
+# (bold/underline) first, or bat would print them as literal ^H noise.
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 
 # fzf
 export FZF_DEFAULT_COMMAND="rg --files --follow --hidden --smart-case --no-ignore-vcs --glob '!{.git,dist,node_modules,tags}'"
