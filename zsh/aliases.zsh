@@ -150,3 +150,7 @@ alias tfo='terraform output'
 # alias tfd='terraform destroy'
 # alias tfda='terraform destroy -auto-approve'
 # }}}
+
+# Viewers {{{
+alias vmd='mdd'
+# }}}
