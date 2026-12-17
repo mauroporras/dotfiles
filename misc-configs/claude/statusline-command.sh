@@ -668,15 +668,15 @@ fi
 rate_limit_color() {
     local pct=$1
 
-    if [[ -n "$pct" && $pct -ge 80 ]]; then
+    if [[ -n "$pct" && $pct -ge 90 ]]; then
         echo "$red"
-    elif [[ -n "$pct" && $pct -ge 50 ]]; then
+    elif [[ -n "$pct" && $pct -ge 70 ]]; then
         echo "$yellow"
     fi
 }
 
-# Auto-compact only matters near the trigger, so it warns later than the
-# rate-limit meters do.
+# Same tiers as the rate-limit meters today, but kept separate so each can be
+# tuned on its own: auto-compact only matters near the trigger.
 auto_compact_color() {
     local pct=$1
 
