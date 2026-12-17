@@ -17,6 +17,7 @@ effort: low
 - Commit mode (`NORMAL` for base branches, `WIP` otherwise): !`bash "$HOME/.claude/skills/custom-staged-commit/scripts/commit-mode.sh"`
 - Arguments (`issue-number`, empty if none): `$ARGUMENTS`
 - Issue number (first numeric token in arguments, empty if none): !`bash "$HOME/.claude/skills/custom-staged-commit/scripts/issue-number.sh" "$ARGUMENTS"`
+- Staged never-commit paths (empty if none): !`bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-paths.sh"`
 
 ## Your task
 
@@ -28,6 +29,10 @@ files as the staged diff.
 
 Guard clause: if the staged diff above is empty, do NOT run `git commit`.
 Tell the user nothing is staged and stop.
+
+Guard clause: if `Staged never-commit paths` above is non-empty, do NOT run
+`git commit`. Tell the user the commit was refused, list those paths, and tell
+them to unstage them (e.g. `git restore --staged <path>`). Then stop.
 
 The arguments have already been parsed for you in the Context above. Use this
 precomputed value verbatim; do NOT re-parse `$ARGUMENTS` yourself:
