@@ -64,6 +64,10 @@ git:
 #  externalChangeCheckInterval: 3
 
 customCommands:
+  # Every command that commits the index runs never-commit-guard.sh first,
+  # so staged files under a `*never-commit*` folder abort it before anything
+  # else runs. `;e` and `;t` are guarded too: `--allow-empty` still commits
+  # whatever is staged.
   # `claude` rather than the `ai` alias: aliases live in the interactive zsh
   # rc, which lazygit's command shell never sources.
   - key: ";"
@@ -80,7 +84,11 @@ customCommands:
         context: "commits"
         description: "Create empty commit"
         loadingText: "Creating empty commit"
-        command: 'git commit --allow-empty -m "[empty commit]"'
+        command: |
+          bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
+            git commit --allow-empty -m "[empty commit]"
+          '
       - key: "P"
         context: "commits"
         description: "Push specific commit and preceding"
@@ -120,7 +128,11 @@ customCommands:
         context: "commits"
         description: "Create trigger CI commit"
         loadingText: "Creating trigger CI commit"
-        command: 'git commit --allow-empty -m "[trigger ci]"'
+        command: |
+          bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
+            git commit --allow-empty -m "[trigger ci]"
+          '
       - key: "T"
         context: "commits"
         description: "Set commit time to now"
@@ -180,6 +192,7 @@ customCommands:
         loadingText: "Committing staged changes"
         command: |
           bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
             if git diff --staged --quiet; then
               echo "Nothing staged." >&2
               exit 1
@@ -197,6 +210,7 @@ customCommands:
         # hears about it, since these entries set no `output`.
         command: |
           bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
             if git diff --staged --quiet; then
               echo "Nothing staged." >&2
               exit 1
@@ -222,6 +236,7 @@ customCommands:
             key: "Issue"
         command: |
           bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
             if git diff --staged --quiet; then
               echo "Nothing staged." >&2
               exit 1
@@ -247,6 +262,7 @@ customCommands:
             key: "Issue"
         command: |
           bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
             if git diff --staged --quiet; then
               echo "Nothing staged." >&2
               exit 1
@@ -293,18 +309,34 @@ customCommands:
       - key: "s"
         context: "files"
         description: "Work In Progress [skip ci]"
-        command: 'git wip -m "[skip ci]"'
+        command: |
+          bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
+            git wip -m "[skip ci]"
+          '
       - key: "S"
         context: "files"
         description: "Work In Progress [skip ci] and push"
         # `&&` keeps a failed commit (e.g. nothing staged) from pushing
         # whatever was already sitting unpushed on the branch.
-        command: 'bash -c ''git wip -m "[skip ci]" && git push'''
+        command: |
+          bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
+            git wip -m "[skip ci]" && git push
+          '
       - key: "w"
         context: "files"
         description: "Work In Progress"
-        command: "git wip"
+        command: |
+          bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
+            git wip
+          '
       - key: "W"
         context: "files"
         description: "Work In Progress and push"
-        command: "git wipp"
+        command: |
+          bash -c '
+            bash "$HOME/.claude/skills/custom-staged-commit/scripts/never-commit-guard.sh" || exit $?
+            git wipp
+          '
