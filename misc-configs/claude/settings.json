@@ -58,7 +58,8 @@
       "Check `~/.claude/projects` periodically: dirs of deleted worktrees and throwaway folders pile up",
       "Check `~/.claude/file-history` periodically: per-session `/rewind` snapshots pile up",
       "Use workflows for big fan-out jobs, e.g. `/deep-research <question>`: https://code.claude.com/docs/en/workflows",
-      "Use `/subtask <task>` to fork a side task into a background subagent that inherits this conversation: https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation"
+      "Use `/subtask <task>` to fork a side task into a background subagent that inherits this conversation: https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation",
+      "Run `/skill-doctor` to see which skills you actually use and how much context each one costs, then prune the dead weight"
     ]
   },
 
