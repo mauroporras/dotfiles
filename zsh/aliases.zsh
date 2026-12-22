@@ -18,14 +18,13 @@ alias 9='cd -9'
 
 # Claude Code {{{
 # Save xhigh for architecture, migrations, concurrency, or vague requirements.
-# Advisor is the next model up; Fable is the top tier, so it runs without one.
 alias aitop='claude --model fable --effort xhigh'
 
-alias ai='claude --model opus --advisor fable'
+alias ai='claude --model opus'
 
 # Plans with Opus in plan mode, then implements with Sonnet: Opus-quality design
 # at Sonnet cost for the bulk of the edits.
-alias aiplan='claude --model opusplan --advisor fable'
+alias aiplan='claude --model opusplan'
 
 # Commented out because it doesn't work yet.
 #
@@ -36,8 +35,8 @@ alias aiplan='claude --model opusplan --advisor fable'
 #
 #alias aitopplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-6 claude --model opusplan --effort xhigh'
 
-alias aimid='claude --model sonnet --advisor opus'
-alias ailow='claude --model haiku --advisor sonnet'
+alias aimid='claude --model sonnet'
+alias ailow='claude --model haiku'
 
 # Upgrade to the latest version
 alias aiupgrade='brew upgrade --cask claude-code@latest'
