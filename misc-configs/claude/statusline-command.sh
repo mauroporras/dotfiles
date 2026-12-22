@@ -855,65 +855,6 @@ else
     workspace_line="${workspace_line} ${pr_icon}${placeholder}"
 fi
 
-# The `--advisor` flag isn't in the payload, so read it from the launching
-# `claude` process. The statusline may run under a shell wrapper, so walk up a
-# few ancestors instead of trusting `$PPID`; the cap keeps a missing match from
-# scanning the whole tree on every render.
-read_advisor_flag() {
-    local retval=""
-    local pid=$PPID
-    local depth args
-
-    for depth in 1 2 3 4; do
-        args=$(ps -o args= -p "$pid" 2> /dev/null)
-        # Match the executable alone: shell wrappers mention `claude` paths
-        # in their arguments and would otherwise match first.
-        local executable="${args%% *}"
-        local is_claude_process=false
-        if [[ "${executable##*/}" == "claude" ]]; then
-            is_claude_process=true
-        fi
-
-        if [[ "$is_claude_process" == "true" ]]; then
-            retval=$(printf '%s' "$args" | sed -nE 's/.*--advisor[= ]([^ ]+).*/\1/p')
-            break
-        fi
-
-        pid=$(ps -o ppid= -p "$pid" 2> /dev/null | tr -d ' ')
-        local is_tree_exhausted=false
-        if [[ -z "$pid" || "$pid" -le 1 ]]; then
-            is_tree_exhausted=true
-        fi
-
-        if [[ "$is_tree_exhausted" == "true" ]]; then
-            break
-        fi
-    done
-
-    printf '%s' "$retval"
-}
-
-# The flag wins over the setting `/advisor` persists, mirroring CLI precedence.
-# A mid-session `/advisor` change, remote sessions, and the account-level
-# availability gate still aren't visible from here, so this is the configured
-# advisor rather than a guarantee it's consulted.
-advisor_model=$(read_advisor_flag)
-advisor_model="${advisor_model:-$(read_merged_setting advisorModel)}"
-
-advisor_docs_url="${claude_code_docs_url}/advisor"
-has_advisor=false
-if [[ -n "$advisor_model" ]]; then
-    has_advisor=true
-fi
-
-advisor_segment="🤝🏻${placeholder}"
-if [[ "$has_advisor" == "true" ]]; then
-    advisor_initial=$(printf '%s' "${advisor_model:0:1}" | tr '[:lower:]' '[:upper:]')
-    advisor_segment="🤝🏻${advisor_initial}${advisor_model:1}"
-fi
-
-advisor_link=$(osc8_link "statusline-advisor" "$advisor_docs_url" "$advisor_segment")
-
 # Uncolored on purpose: the auto-compact percentage beside it carries the warning.
 context_segment="🪣${context_pct}%/${context_display}"
 context_link=$(osc8_link "statusline-context" "${claude_code_docs_url}/context-window" "$context_segment")
@@ -1022,7 +963,7 @@ if [[ -n "$prompt_cache_segment" ]]; then
     prompt_cache_display=" ${prompt_cache_link}"
 fi
 
-state_line="${model_link} ${advisor_link} ${effort_link} ${subagent_effort_link}${fast_mode_segment} ${focus_mode_link} ${output_style_link}"
+state_line="${model_link} ${effort_link} ${subagent_effort_link}${fast_mode_segment} ${focus_mode_link} ${output_style_link}"
 
 # Split from the state line so settings the user picks sit apart from what the
 # session has consumed; the usage figures change every turn, the settings rarely.
