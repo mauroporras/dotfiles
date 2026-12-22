@@ -34,7 +34,7 @@ alias aiplan='claude --model opusplan --advisor fable'
 # - Implement with Opus in another session
 # - Verify with Fable in the session that wrote the plan
 #
-#alias aitopplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-5 claude --model opusplan --effort xhigh'
+#alias aitopplan='ANTHROPIC_DEFAULT_OPUS_MODEL=claude-fable-5-2 ANTHROPIC_DEFAULT_SONNET_MODEL=claude-opus-5-6 claude --model opusplan --effort xhigh'
 
 alias aimid='claude --model sonnet --advisor opus'
 alias ailow='claude --model haiku --advisor sonnet'

@@ -946,9 +946,9 @@ fi
 
 auto_compact_link=$(osc8_link "statusline-auto-compact" "${claude_code_docs_url}/model-config#context-window-and-auto-compaction" "$auto_compact_segment")
 
-# Opus 5.5 is the expected model, so only a different one gets color and stands out.
+# Opus 5.6 is the expected model, so only a different one gets color and stands out.
 model_color=""
-if [[ "$model" != "Opus 5.5" ]]; then
+if [[ "$model" != "Opus 5.6" ]]; then
     model_color="$cyan"
 fi
 
