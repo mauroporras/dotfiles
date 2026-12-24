@@ -146,6 +146,16 @@ nvim -i custom.shada
 
 I prefer explicit CLAUDE.md over implicit memory. I don't want some comment I made to become the law.
 
+### Why not use `AGENTS.md`?
+
+I tried it to keep the example configs tool-neutral, then went back to `CLAUDE.md`. Claude Code is the only agent I use, and the neutral layer only covers part of what it can load:
+
+- **`.claude/rules/` has no `AGENTS.md` equivalent.** It splits instructions into one file per topic, and a `paths` frontmatter loads a rule only when Claude works with matching files (e.g. `src/api/**/*.ts`). Personal rules for every project go in `~/.claude/rules/`.
+- **`AGENTS.local.md` isn't read by Claude Code.** Private preferences need `CLAUDE.local.md` anyway, even if it's just an import.
+- **It doubles the files.** Each `CLAUDE.md` becomes a wrapper around `@AGENTS.md`, so there are two places to look for one set of instructions.
+
+Worth revisiting if I start using a second agent. See the [Claude Code memory docs](https://code.claude.com/docs/en/memory).
+
 ## Nix
 
 ### Start a temporary Nix shell environment
