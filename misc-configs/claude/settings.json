@@ -57,6 +57,10 @@
     "tips": [
       "Check `~/.claude/projects` periodically: dirs of deleted worktrees and throwaway folders pile up",
       "Check `~/.claude/file-history` periodically: per-session `/rewind` snapshots pile up",
+      "Run `/doctor` periodically to diagnose issues with your Claude Code installation and settings",
+      "Run `/doctor prompt-audit` periodically to find outdated or conflicting instructions in your `CLAUDE.md` files, skills, and other configuration",
+      "Split big `CLAUDE.md` files into `.claude/rules/*.md`, and use `paths` frontmatter to load a rule only for matching files: https://code.claude.com/docs/en/memory#organize-rules-with-claude/rules/",
+      "Facts about code spread across folders? Use a path-scoped rule. Facts about one folder? Use a nested `CLAUDE.md` or a path-scoped rule",
       "Use workflows for big fan-out jobs, e.g. `/deep-research <question>`: https://code.claude.com/docs/en/workflows",
       "Use `/subtask <task>` to fork a side task into a background subagent that inherits this conversation: https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation"
     ]
