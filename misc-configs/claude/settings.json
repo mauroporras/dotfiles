@@ -62,7 +62,8 @@
       "Split big `CLAUDE.md` files into `.claude/rules/*.md`, and use `paths` frontmatter to load a rule only for matching files: https://code.claude.com/docs/en/memory#organize-rules-with-claude/rules/",
       "Facts about code spread across folders? Use a path-scoped rule. Facts about one folder? Use a nested `CLAUDE.md` or a path-scoped rule",
       "Use workflows for big fan-out jobs, e.g. `/deep-research <question>`: https://code.claude.com/docs/en/workflows",
-      "Use `/subtask <task>` to fork a side task into a background subagent that inherits this conversation: https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation"
+      "Use `/subtask <task>` to fork a side task into a background subagent that inherits this conversation: https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation",
+      "Run `/skill-doctor` to see which skills you actually use and how much context each one costs, then prune the dead weight"
     ]
   },
 
